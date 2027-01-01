@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Cozy Weenie Planner</title><link rel="stylesheet" href="styles.css"><script defer src="pups.js"></script><script defer src="planner.js"></script></head>
+<body><aside><div id="logo"></div><strong>The Cozy<br>Weenie Planner</strong><nav aria-label="Planner"><button data-view="today">⌂ Today</button><button data-view="daily">☀ Daily</button><button data-view="weekly">▤ Weekly</button><button data-view="monthly">▦ Monthly</button></nav><small>A little planning,<br>a lot of wagging.</small></aside>
+<main><header><div><h1 id="title"></h1><em id="saying"></em></div><div id="art"></div></header>
+<div class="bar"><button id="prev" aria-label="Previous period">‹</button><h2 id="date" aria-live="polite"></h2><button id="next" aria-label="Next period">›</button><button data-view="today">Today</button></div>
+<div class="tools"><input type="date" id="jump" aria-label="Jump to date" min="1000-01-01" max="9999-12-31"><small id="status" role="status">Autosaves in this browser only</small></div>
+<div id="page"></div><footer><button id="backup">Download backup</button><button id="restore">Restore backup</button><input hidden type="file" id="file" accept=".json,application/json"><p>No account or cloud sync. Keep a backup before clearing browser data or switching devices.</p></footer></main><div id="cheer" role="status"></div></body></html>
