@@ -1,0 +1,16 @@
+// Original layered washes, with a slightly wandering painted edge.
+function pup(kind){
+ const nap=kind==='monthly'||kind==='cozy', party=kind==='party', morning=kind==='daily';
+ const id='wash'+kind;
+ return `<svg viewBox="0 0 300 150" aria-hidden="true"><defs><filter id="${id}" x="-15%" y="-20%" width="130%" height="140%"><feTurbulence baseFrequency=".18" numOctaves="3" seed="8" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="3" result="edge"/><feComposite in="grain" in2="edge" operator="in" result="paint"/><feBlend in="edge" in2="paint" mode="soft-light"/></filter><radialGradient id="coat${kind}" cx="40%" cy="33%" r="75%"><stop stop-color="${kind==='weekly'?'#986956':'#efb577'}"/><stop offset="1" stop-color="${kind==='weekly'?'#442b27':'#a45532'}"/></radialGradient></defs>
+ <g filter="url(#${id})" opacity=".93"><ellipse cx="155" cy="130" rx="126" ry="8" fill="#c7b496" opacity=".35"/>
+ ${kind==='monthly'?'<path fill="#e9bd68" d="M210 10a25 25 0 1 0 28 34Q204 48 210 10"/><path fill="#da9b90" d="M256 28l4 10 10 4-10 3-4 10-3-10-10-3 10-4Z"/>':''}
+ <g fill="url(#coat${kind})"><path d="M197 84Q249 87 266 50Q268 91 211 99Z"/><path fill="#88472f" d="M104 92v36h-23q-3-8 9-10V90M222 94v34h-22q-4-7 8-11V93"/>
+ ${nap?'<path d="M62 111C78 30 230 36 242 95S83 145 62 111"/><path d="M231 96Q252 139 110 120Q168 154 237 125Z" fill="#974f32"/>':`<path d="M72 ${morning?91:53}Q93 74 144 67T205 61Q237 64 222 101L212 126H188Q183 117 197 116L187 101Q150 111 100 103L${morning?'64 130H34Q33 120 57 119L78 97':'94 129H69Q66 119 80 117Z'}"/>`}
+ </g>${kind==='cozy'?'<path fill="#9cb89c" d="M105 72Q195 26 236 80L245 119Q172 111 111 130Z"/><path fill="none" stroke="#edf0d4" stroke-width="4" stroke-dasharray="5 4" d="M127 75Q185 50 225 79M128 87Q185 62 228 91"/>':''}
+ <g transform="translate(0 ${nap?50:morning?34:0})"><path fill="#72977b" d="M63 64L108 51L100 89Z"/><path fill="url(#coat${kind})" d="M19 54Q38 56 48 37C62 14 104 25 98 55S64 84 36 74Q17 70 19 54"/><path fill="#733824" d="M79 34C108 22 129 86 96 87Q72 83 79 34"/><path d="M86 39Q109 48 102 76" stroke="#c78761" stroke-width="6" opacity=".5" fill="none"/>
+ <ellipse cx="21" cy="56" rx="8" ry="6" fill="#392926"/><ellipse cx="66" cy="62" rx="9" ry="5" fill="#e4988c"/>${nap?'<path d="M49 49q6 8 13 0" fill="none" stroke="#43352e" stroke-width="3"/>':'<circle cx="56" cy="49" r="5" fill="#382723"/><circle cx="54" cy="47" r="1.7" fill="white"/>'}<path d="M35 68q11 6 17-3" fill="none" stroke="#543027" stroke-width="2"/>
+ ${party?'<path fill="#dc8193" d="M51 30L82 3L89 34Z"/><circle cx="82" cy="6" r="6" fill="#f6cc71"/><path fill="#dc8193" d="M37 70q10 23 14-3Z"/>':''}${kind==='weekly'?'<g transform="rotate(-32 40 70)"><path fill="#e7ac52" d="M5 66h80v8H5z"/><path fill="#533829" d="M85 66l12 4-12 4Z"/></g>':''}</g>
+ ${morning?'<path fill="#d9969e" d="M240 98h35q2 35-18 34t-17-34"/><path stroke="#d9969e" stroke-width="5" fill="none" d="M273 103q25 2 0 18"/><path stroke="#b4a189" stroke-width="3" fill="none" d="M251 92q9-7 1-13t2-15M263 94q8-5 0-15"/>':''}
+ ${party?'<path stroke="#dc8193" stroke-width="5" d="M130 16l7 15m22 3 9-14m34 11 10 7m-74 12 6-5"/>':''}</g></svg>`;
+}
